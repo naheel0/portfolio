@@ -130,8 +130,10 @@ const defaultSettings: SiteSettings = {
 
 export const getSettings = cache(async function getSettings(): Promise<SiteSettings> {
   try {
-    const res = await fetch(`${API_URL}/api/portfolio/settings`, {
-      next: { revalidate: 3600 },
+    // ponytail: admin API is CDN-cached for 1h; rotating key + 5m revalidate surfaces CMS edits in ~5m
+    const bucket = Math.floor(Date.now() / 300_000);
+    const res = await fetch(`${API_URL}/api/portfolio/settings?t=${bucket}`, {
+      next: { revalidate: 300 },
     })
     if (!res.ok) throw new Error(`API returned ${res.status}`)
     const data = await res.json()
