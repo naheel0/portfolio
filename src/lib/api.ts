@@ -74,6 +74,7 @@ export interface ProjectListItem {
   technologies: string[]
   category: string
   featured?: boolean
+  showDetailPage?: boolean
   year: string | number | null
 }
 
@@ -257,6 +258,7 @@ function mapListItem(p: AdminProject, index: number): ProjectListItem {
     technologies: p.technologies || [],
     category: p.category,
     featured: p.featured,
+    showDetailPage: p.showDetailPage ?? true,
     year: p.year ?? null,
   }
 }
@@ -293,9 +295,7 @@ function mapDetail(p: AdminProject): ProjectDetail {
 
 export async function getProjects(): Promise<ProjectListItem[]> {
   try {
-    const res = await fetch(`${API_URL}/api/portfolio/projects`, {
-      next: { revalidate: 3600 },
-    })
+    const res = await fetch(`${API_URL}/api/portfolio/projects`, { cache: "no-store" })
     if (!res.ok) throw new Error(`API returned ${res.status}`)
     const data: AdminProject[] = await res.json()
     if (data.length === 0) return []
@@ -307,9 +307,7 @@ export async function getProjects(): Promise<ProjectListItem[]> {
 
 export async function getProject(slug: string): Promise<ProjectDetail | null> {
   try {
-    const res = await fetch(`${API_URL}/api/portfolio/projects/${slug}`, {
-      next: { revalidate: 3600 },
-    })
+    const res = await fetch(`${API_URL}/api/portfolio/projects/${slug}`, { cache: "no-store" })
     if (!res.ok) return null
     const p: AdminProject = await res.json()
     return mapDetail(p)

@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server"
 import { getProjects } from "@/lib/data"
 
-export const revalidate = 3600
+export const dynamic = "force-dynamic"
 
 export async function GET() {
   try {
     const projects = await getProjects()
 
-    const projectPages = projects.map(p => ({
+    const projectPages = projects.filter(p => p.showDetailPage).map(p => ({
         path: `/projects/${p.slug}`,
         label: p.title,
         type: "project" as const,
@@ -15,7 +15,7 @@ export async function GET() {
 
     return NextResponse.json(projectPages, {
       headers: {
-        "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+        "Cache-Control": "no-store",
         "Access-Control-Allow-Origin": "*",
       },
     })
@@ -23,5 +23,3 @@ export async function GET() {
     return NextResponse.json([], { status: 500 })
   }
 }
-
-export const dynamic = "force-dynamic"
