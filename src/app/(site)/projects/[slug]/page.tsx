@@ -447,9 +447,9 @@ export default async function ProjectDetailPage({ params }: Props) {
                     <FaCode aria-hidden="true" /> Source Code
                   </a>
                 )}
-                <a href="/contact" className="pd-btn pd-btn-ghost">
+                <Link href="/#contact" className="pd-btn pd-btn-ghost">
                   <FaEnvelope aria-hidden="true" /> Contact
-                </a>
+                </Link>
               </div>
             </ScrollReveal>
           </div>
@@ -466,7 +466,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <FaGithub aria-hidden="true" /> naheel0
             </Link>
             <span className="pd-footer-meta">&copy; {new Date().getFullYear()} Naheel Muhammed PK</span>
-            <Link href="/contact" className="pd-footer-contact">Contact</Link>
+            <Link href="/#contact" className="pd-footer-contact">Contact</Link>
           </div>
         </footer>
       </div>
