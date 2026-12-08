@@ -131,7 +131,10 @@ export default function WelcomeScreen() {
       }}
       aria-hidden="true"
     >
-      <h1
+      {/* Decorative splash: a div, not an H1, so the page keeps exactly one
+          H1 (the hero) once this overlay hydrates in. The overlay is
+          aria-hidden, so this carries no semantics either way. */}
+      <div
         className="ws-name opacity-0"
         style={{
           fontSize: "clamp(1.8rem, 5vw, 3.75rem)",
@@ -141,7 +144,7 @@ export default function WelcomeScreen() {
         }}
       >
         {NAME}
-      </h1>
+      </div>
       <div
         className="ws-line origin-center"
         style={{

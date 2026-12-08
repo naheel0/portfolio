@@ -7,6 +7,9 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [375, 390, 480, 768, 1024, 1280, 1600],
+    // Small entries so the hero illustration can be served near its rendered
+    // size (182–347px) instead of the smallest deviceSize of 375.
+    imageSizes: [16, 32, 48, 64, 96, 128, 180, 192, 231, 280, 348],
     remotePatterns: [
       {
         protocol: 'https',

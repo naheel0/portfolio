@@ -1,7 +1,6 @@
 import { getProjects } from "@/lib/data";
 import type { ProjectListItem } from "@/lib/data";
 import ProjectsStack from "./ProjectsStack";
-import LazySection from "./LazySection";
 
 const FALLBACK_PROJECTS: ProjectListItem[] = [
   {
@@ -71,9 +70,5 @@ export default async function ProjectsContent() {
   const adminProjects = await getProjects();
   const projects = adminProjects.length > 0 ? adminProjects : FALLBACK_PROJECTS;
 
-  return (
-    <LazySection>
-      <ProjectsStack projects={projects} />
-    </LazySection>
-  );
+  return <ProjectsStack projects={projects} />;
 }

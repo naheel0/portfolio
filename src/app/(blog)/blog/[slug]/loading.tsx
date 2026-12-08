@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function BlogPostLoading() {
   const skel = (w: string | number, h: number) => ({
     width: w,
@@ -50,7 +52,7 @@ export default function BlogPostLoading() {
 
 function LinkLoad() {
   return (
-    <a
+    <Link
       href="/blog"
       style={{
         display: "inline-flex",
@@ -71,6 +73,6 @@ function LinkLoad() {
     >
       <div style={{ width: 15, height: 15, background: "#10201d" }} />
       <div style={{ width: 90, height: 14, background: "#e8e8dc", border: "2px solid #10201d", borderRadius: 2 }} />
-    </a>
+    </Link>
   );
 }

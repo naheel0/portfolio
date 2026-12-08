@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://admin.naheel.me"
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const res = await fetch(`${API_URL}/api/portfolio/resume`, {
       next: { revalidate: 60 },

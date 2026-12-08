@@ -93,8 +93,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     jobTitle: title,
     ...(s.email ? { email: s.email } : {}),
     ...(s.phone ? { telephone: s.phone } : {}),
-    sameAs: [s.github, s.linkedin].filter(Boolean),
+    // Every profile the site itself links to, so entity reconciliation has the
+    // full set rather than only GitHub and LinkedIn.
+    sameAs: [
+      s.github,
+      s.linkedin,
+      s.devtoUsername ? `https://dev.to/${s.devtoUsername}` : null,
+      "https://resume.naheel.me",
+    ].filter(Boolean),
     knowsAbout: s.roles || [],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "MES KVM College, Valanchery — University of Calicut",
+    },
+    worksFor: { "@type": "Organization", name: "Bridgeon Solutions" },
     ...(s.avatar ? { image: s.avatar.startsWith("/") ? `${BASE_URL}${s.avatar}` : s.avatar } : {}),
   };
 
@@ -112,7 +124,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en">
       <head>
         <meta name="theme-color" content="#060818" />
-        <link rel="icon" href="/icon.svg" />
         <link rel="preconnect" href={API_HOST} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />

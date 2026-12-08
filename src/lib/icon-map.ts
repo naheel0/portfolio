@@ -17,8 +17,9 @@ import {
   TbBrandNodejs, TbBrandPython, TbBrandTypescript, TbBrandCSharp, TbLock,
   TbBrandAzure, TbBrandPowershell, TbBrandLinqpad,
 } from "react-icons/tb"
+import type { IconType } from "react-icons"
 
-export const iconMap: Record<string, React.ComponentType<any>> = {
+export const iconMap: Record<string, IconType> = {
   FaJs, FaHtml5, FaCss3Alt, FaReact, FaGitAlt, FaGithub, FaBootstrap, FaCode,
   FaDocker, FaNodeJs, FaPython, FaJava, FaFigma, FaAws, FaGoogle, FaNpm, FaYarn,
   FaUserTie, FaCloud, FaLock, FaUsers,

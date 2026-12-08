@@ -13,7 +13,7 @@ const AboutContent = () => {
       <div className="about-container">
         <div className="about-text about-scroll-reveal" ref={textRef}>
           <h2 className="about-title about-title-reveal" ref={titleRef}>
-            KNOW WHO <span>I'M</span>
+            KNOW WHO <span>I&apos;M</span>
           </h2>
           <div className="about-paragraphs about-content-reveal" ref={contentRef}>
             <p>

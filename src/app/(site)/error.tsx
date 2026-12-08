@@ -1,6 +1,6 @@
 "use client";
 
-export default function SiteError({ error, reset }: { error: Error; reset: () => void }) {
+export default function SiteError({ reset }: { error: Error; reset: () => void }) {
   return (
     <div
       style={{

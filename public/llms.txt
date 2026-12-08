@@ -1,22 +1,21 @@
 # Naheel Muhammed PK
 > Full Stack Developer (.NET, React, Web) with project case studies, resume, and writing on naheel.me.
 
-Naheel is a full stack developer. This site contains portfolio projects with detailed case studies, technical skills, a resume, and blog posts.
+Naheel Muhammed PK is a full stack developer based in Kerala, India, working with ASP.NET Core, C#, React, and SQL Server. The site is a single-page portfolio (sections at /#home, /#about, /#experience, /#skills, /#projects, /#contact) plus standalone project case studies, a resume page, and a development blog.
 
 ## Portfolio
-- [Home](https://www.naheel.me/): Introduction and featured work.
-- [Projects](https://www.naheel.me/projects): All portfolio projects with case studies. Each project has its own page at /projects/[slug] covering the build, technologies, and outcome.
-- [Skills](https://www.naheel.me/skills): Technical skills and tools.
-- [Resume](https://www.naheel.me/resume): Professional background and experience.
-- [About](https://www.naheel.me/about): Background and contact information.
-- [Contact](https://www.naheel.me/contact): Ways to get in touch.
+- [Home](https://www.naheel.me/): Full single-page portfolio — introduction, about, experience, skills, projects, and contact in one document.
+- [Gamehub case study](https://www.naheel.me/projects/gamehub): Full-stack e-commerce platform — React + ASP.NET Core 8, Clean Architecture, JWT auth, Razorpay, EF Core.
+- [FarmClaim case study](https://www.naheel.me/projects/farmclaim): AI-powered crop insurance platform — ASP.NET Core, Next.js, SQL Server, Gemini Vision, SignalR.
+- [Resume](https://www.naheel.me/resume): Professional background, skills, experience, and education.
+- [Resume (PDF)](https://www.naheel.me/Naheel.pdf): Downloadable PDF of the same resume.
 
 ## Writing
-- [Blog](https://www.naheel.me/blog): Articles on development topics. Posts live at /blog/[slug].
+- [Blog](https://www.naheel.me/blog): Articles on ASP.NET Core, C#, and development tooling. Posts live at /blog/[slug].
 - [RSS feed](https://www.naheel.me/rss.xml): Subscribe to new articles.
 
 ## Elsewhere
 - [GitHub](https://github.com/naheel0): Source code and repositories.
 - [LinkedIn](https://www.linkedin.com/in/naheel-muhammed/): Professional profile and work history.
 - [DEV Community](https://dev.to/naheel0): Development articles and writing.
-- [Resume (PDF)](https://resume.naheel.me): Standalone resume site.
+- [Resume site](https://resume.naheel.me): Standalone resume site.

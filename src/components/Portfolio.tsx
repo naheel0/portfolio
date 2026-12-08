@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { getSettings } from "@/lib/api";
 import { getResume } from "@/lib/data";
 import HomeContent from "./HomeContent";
-import LazySection from "./LazySection";
 
 const AboutContent = lazy(() => import("./AboutContent"));
 const ExperienceSection = lazy(() => import("./ExperienceSection"));
@@ -29,11 +28,9 @@ const Portfolio = async () => {
       <Suspense fallback={<SectionLoader />}>
         <ProjectsContent />
       </Suspense>
-      <LazySection>
-        <Suspense fallback={<SectionLoader />}>
-          <ContactContent settings={settings} />
-        </Suspense>
-      </LazySection>
+      <Suspense fallback={<SectionLoader />}>
+        <ContactContent settings={settings} />
+      </Suspense>
     </>
   );
 };

@@ -68,7 +68,7 @@ const HomeContent = async () => {
         </div>
 
         <div className="home-illustration">
-          <Image src="/images/home-main.webp" alt="Developer Illustration" width={694} height={732} priority sizes="(max-width: 992px) 280px, 347px" />
+          <Image src="/images/home-main.webp" alt="Developer Illustration" width={694} height={732} priority sizes="(max-width: 576px) 182px, (max-width: 992px) 231px, 347px" />
         </div>
       </div>
 

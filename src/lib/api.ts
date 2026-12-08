@@ -59,6 +59,7 @@ export interface AdminProject {
   results?: string[]
   learnings?: string[]
   futureImprovements?: string[]
+  updatedAt?: string | null
 }
 
 // ── List item (for projects grid / home page) ───────────────────────
@@ -76,6 +77,8 @@ export interface ProjectListItem {
   featured?: boolean
   showDetailPage?: boolean
   year: string | number | null
+  /** CMS timestamp, used for an honest sitemap lastmod when present. */
+  updatedAt?: string | null
 }
 
 // ── Detail (full case-study page) ───────────────────────────────────
@@ -146,6 +149,24 @@ export const getSettings = cache(async function getSettings(): Promise<SiteSetti
 
 // ── Dev.to articles ───────────────────────────────────────────────────
 
+/** Raw shape returned by https://dev.to/api/articles (fields we consume). */
+interface DevtoArticleApi {
+  id: number
+  slug: string
+  title: string
+  description: string
+  url: string
+  canonical_url?: string | null
+  cover_image?: string | null
+  social_image?: string | null
+  tag_list?: string[]
+  published_at: string
+  readable_publish_date?: string
+  reading_time_minutes?: number
+  positive_reactions_count?: number
+  published_timestamp?: number
+}
+
 export interface DevtoArticle {
   id: number
   slug: string
@@ -171,7 +192,7 @@ export const getDevtoArticles = cache(async function getDevtoArticles(username?:
     if (!res.ok) return []
     const raw = await res.json()
     if (!Array.isArray(raw)) return []
-    return raw.map((a: any) => ({
+    return raw.map((a: DevtoArticleApi) => ({
       id: a.id,
       slug: a.slug,
       title: a.title,
@@ -181,7 +202,7 @@ export const getDevtoArticles = cache(async function getDevtoArticles(username?:
       cover_image: a.cover_image ?? a.social_image ?? null,
       tag_list: a.tag_list || [],
       published_at: a.published_at,
-      readable_publish_date: a.readable_publish_date,
+      readable_publish_date: a.readable_publish_date ?? "",
       reading_time_minutes: a.reading_time_minutes ?? 0,
       positive_reactions_count: a.positive_reactions_count ?? 0,
       published_timestamp: a.published_timestamp ?? 0,
@@ -235,12 +256,17 @@ export const getDevtoArticle = cache(async function getDevtoArticle(
 
 function normalizeChallenges(raw: unknown): ProjectChallenge[] {
   if (!Array.isArray(raw)) return []
+  const isRecord = (v: unknown): v is Record<string, unknown> =>
+    !!v && typeof v === "object"
   return raw
-    .filter((c) => c && typeof c === "object" && typeof (c as any).challenge === "string")
-    .map((c) => ({
-      challenge: (c as any).challenge ?? "",
-      solution: (c as any).solution ?? "",
-    }))
+    .filter((c) => isRecord(c) && typeof c.challenge === "string")
+    .map((c) => {
+      const rec = c as Record<string, unknown>
+      return {
+        challenge: typeof rec.challenge === "string" ? rec.challenge : "",
+        solution: typeof rec.solution === "string" ? rec.solution : "",
+      }
+    })
     .filter((c) => c.challenge || c.solution)
 }
 
@@ -260,6 +286,7 @@ function mapListItem(p: AdminProject, index: number): ProjectListItem {
     featured: p.featured,
     showDetailPage: p.showDetailPage ?? true,
     year: p.year ?? null,
+    updatedAt: p.updatedAt ?? null,
   }
 }
 

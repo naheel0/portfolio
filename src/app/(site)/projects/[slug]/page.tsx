@@ -97,7 +97,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const url = `${BASE_URL}/projects/${project.slug}`;
-  const title = `${project.title} - ${project.category} Project Case Study by ${name}`;
+  // The root layout title template appends "| <name>", so the name must not
+  // appear here as well. Compact enough to avoid SERP truncation.
+  const title = `${project.title} — ${project.category} Case Study`;
+  const ogTitle = `${project.title} - ${project.category} Project Case Study by ${name}`;
   const description = project.description;
   const keywords = [
     project.title,
@@ -118,7 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords,
     authors: [{ name }],
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       url,
       type: "article",
@@ -132,7 +135,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: ogTitle,
       description,
       images: [{ url: ogImage, alt: `${project.title} project screenshot` }],
     },
@@ -151,19 +154,19 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    // These are portfolio case studies of source-backed projects, not a
+    // distributed application being sold — so no offers block.
+    "@type": "SoftwareSourceCode",
     name: project.title,
     description: project.description,
     url,
-    applicationCategory: project.category,
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Person", name, url: BASE_URL },
     datePublished: project.year ? `${project.year}-01-01` : undefined,
     ...(project.technologies?.length && { keywords: project.technologies.join(", ") }),
+    ...(project.technologies?.length && { programmingLanguage: project.technologies }),
     ...(project.screenshots?.length && { screenshot: project.screenshots.map((s) => ({ "@type": "ImageObject", url: s })) }),
-    ...(project.githubUrl && { codeRepository: project.githubUrl }),
-    ...(project.demoUrl && { potentialAction: { "@type": "Action", name: "ViewDemo", target: normalizeUrl(project.demoUrl) } }),
+    ...(project.githubUrl && project.githubUrl !== "#" && { codeRepository: project.githubUrl }),
+    ...(project.demoUrl && project.demoUrl !== "#" && { potentialAction: { "@type": "Action", name: "ViewDemo", target: normalizeUrl(project.demoUrl) } }),
   };
 
   const breadcrumbJsonLd = {
@@ -171,8 +174,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-      { "@type": "ListItem", position: 2, name: "Projects", item: `${BASE_URL}/#projects` },
-      { "@type": "ListItem", position: 3, name: project.title, item: url },
+      { "@type": "ListItem", position: 2, name: project.title, item: url },
     ],
   };
 

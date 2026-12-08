@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { useTiltContainer } from "@/lib/useTiltContainer";
 import { useReveal } from "@/lib/useReveal";
 import { iconMap, DefaultIcon } from "@/lib/icon-map";
+import type { IconType } from "react-icons";
 import type { ResolvedSkill, Contribution, ContributionsData } from '@/lib/data';
 
 interface SkillsBodyProps {
@@ -13,7 +14,7 @@ interface SkillsBodyProps {
 }
 
 interface ResolvedWithIcon extends ResolvedSkill {
-  iconComponent: React.ComponentType<any> | null;
+  iconComponent: IconType | null;
 }
 
 const LEVEL_COLORS = [
@@ -35,7 +36,7 @@ const getLevel = (count: number): number => {
 interface SkillPillProps {
   name: string;
   color: string;
-  icon: React.ComponentType<any>;
+  icon: IconType;
 }
 
 function SkillPill({ name, color, icon: Icon }: SkillPillProps) {
@@ -79,7 +80,7 @@ function SkillsBody({ skills, tools, contributions }: SkillsBodyProps) {
     ? contributions.totalContributions
     : contributions.contributions.reduce((sum, day) => sum + day.count, 0);
 
-  const { gridWeeks, monthLabels, dateMap, monthMap } = useMemo(() => {
+  const { gridWeeks, dateMap, monthMap } = useMemo(() => {
     if (contributions.contributions.length === 0) return { gridWeeks: [] as (Contribution | null)[][], monthLabels: [] as { weekIndex: number; label: string }[], dateMap: new Map<string, { level: number; tooltip: string }>(), monthMap: new Map<number, string>() };
 
     const firstDate = new Date(contributions.contributions[0].date + "T00:00:00");

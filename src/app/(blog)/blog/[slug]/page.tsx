@@ -19,7 +19,9 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   if (!article) return { title: "Post not found" };
   const name = s.name || "Naheel Muhammed PK";
   return {
-    title: `${article.title} - Blog`,
+    // The root layout template appends "| <name>"; dropping the "- Blog"
+    // suffix keeps the full title under the truncation point.
+    title: article.title,
     description: article.description,
     keywords: article.tag_list,
     authors: [{ name }],

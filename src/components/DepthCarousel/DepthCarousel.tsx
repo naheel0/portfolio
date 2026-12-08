@@ -4,6 +4,33 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import "./DepthCarousel.css";
 
+/** The subset of the carousel props the layout reads on every frame. */
+type CarouselConfig = {
+  count: number;
+  depth: number;
+  spread: number;
+  tilt: number;
+  tiltDirection: "left" | "right";
+  visibleCards: number;
+  falloff: number;
+  blur: number;
+  duration: number;
+  ease: string;
+  loop: boolean;
+  cardWidth: number;
+  autoplayDelay: number;
+};
+
+type DragState = {
+  x: number;
+  startPos: number;
+  lastX: number;
+  lastT: number;
+  v: number;
+  moved: boolean;
+  id: number;
+};
+
 const DEFAULT_ITEMS = [
   { image: "/images/placeholder.webp", alt: "Slide 1" },
   { image: "/images/placeholder.webp", alt: "Slide 2" },
@@ -84,14 +111,14 @@ const DepthCarousel = ({
 
   const posRef = useRef(0);
   const focusRef = useRef(0);
-  const tweenRef = useRef<any>(null);
+  const tweenRef = useRef<gsap.core.Tween | null>(null);
   const scaleRef = useRef(1);
-  const cfgRef = useRef<any>({});
+  const cfgRef = useRef<CarouselConfig>({} as CarouselConfig);
   const onChangeRef = useRef(onChange);
 
-  const dragRef = useRef<any>(null);
-  const wheelTimerRef = useRef<any>(null);
-  const autoTimerRef = useRef<any>(null);
+  const dragRef = useRef<DragState | null>(null);
+  const wheelTimerRef = useRef<number | null>(null);
+  const autoTimerRef = useRef<number | null>(null);
   const reducedRef = useRef(false);
 
   const [active, setActive] = useState(0);
@@ -241,7 +268,7 @@ const DepthCarousel = ({
       posRef.current += step;
       layout(posRef.current);
       if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
-      wheelTimerRef.current = setTimeout(() => setFocus(Math.round(posRef.current), true), 130);
+      wheelTimerRef.current = window.setTimeout(() => setFocus(Math.round(posRef.current), true), 130);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => {

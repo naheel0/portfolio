@@ -9,8 +9,10 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   const name = s.name || "Naheel Muhammed PK";
+  // The root layout template appends "| <name>"; putting the name here too
+  // renders it twice. Keep %s page-specific.
   return {
-    title: `Blog - ${name}`,
+    title: "Blog",
     description: `Latest articles by ${name} on dev.to.`,
     alternates: { canonical: `${BASE_URL}/blog` },
     openGraph: {
@@ -99,7 +101,6 @@ export default async function BlogPage({
   // ponytail: clamp-only validation, per_page=12 ceiling from api.ts
   const page = Math.max(1, Math.min(50, Number.parseInt(params.page ?? "1", 10) || 1));
   const articles = await getDevtoArticles(s.devtoUsername, page);
-  const name = s.name || "Naheel Muhammed PK";
   const empty = articles.length === 0;
   const [featured, ...rest] = articles;
   const hasMore = articles.length === 12;
