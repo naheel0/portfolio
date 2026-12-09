@@ -186,7 +186,10 @@ export interface DevtoArticle {
 export const getDevtoArticles = cache(async function getDevtoArticles(username?: string | null, page = 1): Promise<DevtoArticle[]> {
   if (!username) return []
   try {
-    const res = await fetch(`https://dev.to/api/articles?username=${encodeURIComponent(username)}&per_page=12&page=${page}`, {
+    // ponytail: param order is deliberate — dev.to's edge caches this URL for 48h
+    // keyed on the raw query string, and the old order's entry was generated before
+    // the newest post published. Reordering moves to a fresh cache key.
+    const res = await fetch(`https://dev.to/api/articles?page=${page}&username=${encodeURIComponent(username)}&per_page=12`, {
       next: { revalidate: 3600 },
     })
     if (!res.ok) return []
