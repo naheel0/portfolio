@@ -24,7 +24,7 @@ const ptMono = PT_Mono({
   display: "swap",
 });
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://naheel.me";
 const API_HOST = new URL(process.env.NEXT_PUBLIC_API_URL || "https://admin.naheel.me").origin;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -71,7 +71,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     alternates: {
       canonical: BASE_URL,
-      types: { "application/rss+xml": `${process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me"}/rss.xml` },
+      types: { "application/rss+xml": `${process.env.NEXT_PUBLIC_SITE_URL || "https://naheel.me"}/rss.xml` },
     },
     verification: {
       ...(s.googleVerification ? { google: s.googleVerification } : {}),

@@ -3,7 +3,7 @@ import ResumeContent from "@/components/ResumeContent";
 import { getResume } from "@/lib/data";
 import { getSettings } from "@/lib/api";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://naheel.me";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();

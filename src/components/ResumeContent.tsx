@@ -49,7 +49,7 @@ function ResumeContent({ data, settings }: { data: ResumeData; settings: SiteSet
       { icon: FaEnvelope, label: "hello@naheel.me", href: "mailto:hello@naheel.me" },
       { icon: FaGithub, label: "github.com/naheel0", href: "https://github.com/naheel0" },
       { icon: FaLinkedin, label: "linkedin.com/in/naheel-muhammed", href: "https://www.linkedin.com/in/naheel-muhammed" },
-      { icon: FaGlobe, label: "www.naheel.me", href: "https://www.naheel.me" },
+      { icon: FaGlobe, label: "naheel.me", href: "https://naheel.me" },
     );
   }
 

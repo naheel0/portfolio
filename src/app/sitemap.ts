@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { getProjects, getSettings, getDevtoArticles } from "@/lib/api";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://naheel.me";
 
 // Bump this by hand when the copy on the static pages (/, /blog, /resume)
 // actually changes. A `lastmod` regenerated on every request is indistinguishable

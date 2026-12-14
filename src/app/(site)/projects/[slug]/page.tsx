@@ -20,7 +20,7 @@ import MermaidDiagram from "@/components/MermaidDiagram";
 import ScrollReveal from "@/components/ScrollReveal";
 import "./page.css";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://naheel.me";
 
 interface Props {
   params: Promise<{ slug: string }>;

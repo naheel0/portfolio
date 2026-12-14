@@ -5,7 +5,7 @@ import { getSettings, getDevtoArticle, getDevtoArticles } from "@/lib/api";
 import { DualColorHeading } from "@/components/DualColorHeading";
 import "../page.css";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://naheel.me";
 
 interface PostPageProps {
   params: Promise<{ slug: string }>;
@@ -213,7 +213,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
             </svg>
           </a>
           <p className="post-canonical-hint">
-            Original article: <code>{`https://www.naheel.me/blog/${slug}`}</code>
+            Original article: <code>{`https://naheel.me/blog/${slug}`}</code>
           </p>
         </footer>
       </div>

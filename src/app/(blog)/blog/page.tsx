@@ -4,7 +4,7 @@ import "./page.css";
 import { DualColorHeading } from "@/components/DualColorHeading";
 import { getSettings, getDevtoArticles, type DevtoArticle } from "@/lib/api";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://naheel.me";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();

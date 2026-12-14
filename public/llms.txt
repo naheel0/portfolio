@@ -4,15 +4,15 @@
 Naheel Muhammed PK is a full stack developer based in Kerala, India, working with ASP.NET Core, C#, React, and SQL Server. The site is a single-page portfolio (sections at /#home, /#about, /#experience, /#skills, /#projects, /#contact) plus standalone project case studies, a resume page, and a development blog.
 
 ## Portfolio
-- [Home](https://www.naheel.me/): Full single-page portfolio — introduction, about, experience, skills, projects, and contact in one document.
-- [Gamehub case study](https://www.naheel.me/projects/gamehub): Full-stack e-commerce platform — React + ASP.NET Core 8, Clean Architecture, JWT auth, Razorpay, EF Core.
-- [FarmClaim case study](https://www.naheel.me/projects/farmclaim): AI-powered crop insurance platform — ASP.NET Core, Next.js, SQL Server, Gemini Vision, SignalR.
-- [Resume](https://www.naheel.me/resume): Professional background, skills, experience, and education.
-- [Resume (PDF)](https://www.naheel.me/Naheel.pdf): Downloadable PDF of the same resume.
+- [Home](https://naheel.me/): Full single-page portfolio — introduction, about, experience, skills, projects, and contact in one document.
+- [Gamehub case study](https://naheel.me/projects/gamehub): Full-stack e-commerce platform — React + ASP.NET Core 8, Clean Architecture, JWT auth, Razorpay, EF Core.
+- [FarmClaim case study](https://naheel.me/projects/farmclaim): AI-powered crop insurance platform — ASP.NET Core, Next.js, SQL Server, Gemini Vision, SignalR.
+- [Resume](https://naheel.me/resume): Professional background, skills, experience, and education.
+- [Resume (PDF)](https://naheel.me/Naheel.pdf): Downloadable PDF of the same resume.
 
 ## Writing
-- [Blog](https://www.naheel.me/blog): Articles on ASP.NET Core, C#, and development tooling. Posts live at /blog/[slug].
-- [RSS feed](https://www.naheel.me/rss.xml): Subscribe to new articles.
+- [Blog](https://naheel.me/blog): Articles on ASP.NET Core, C#, and development tooling. Posts live at /blog/[slug].
+- [RSS feed](https://naheel.me/rss.xml): Subscribe to new articles.
 
 ## Elsewhere
 - [GitHub](https://github.com/naheel0): Source code and repositories.
