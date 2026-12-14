@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react"
 
 const THEME_VARIABLES: Record<string, string | number | boolean> = {
-  fontFamily: "var(--font-ptmono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+  fontFamily: "var(--font-pt-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
   fontSize: "13px",
   darkMode: true,
   background: "transparent",

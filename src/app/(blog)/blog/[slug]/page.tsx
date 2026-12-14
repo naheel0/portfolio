@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSettings, getDevtoArticle } from "@/lib/api";
+import { getSettings, getDevtoArticle, getDevtoArticles } from "@/lib/api";
 import { DualColorHeading } from "@/components/DualColorHeading";
 import "../page.css";
 
@@ -9,6 +9,18 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
 
 interface PostPageProps {
   params: Promise<{ slug: string }>;
+}
+
+/**
+ * Prerender every published post at build time. Without this the route is
+ * server-rendered on demand for every request. Unknown slugs still resolve at
+ * request time and hit notFound().
+ */
+export async function generateStaticParams() {
+  const s = await getSettings();
+  if (!s.devtoUsername) return [];
+  const articles = await getDevtoArticles(s.devtoUsername, 1);
+  return articles.map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
@@ -19,9 +31,9 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   if (!article) return { title: "Post not found" };
   const name = s.name || "Naheel Muhammed PK";
   return {
-    // The root layout template appends "| <name>"; dropping the "- Blog"
-    // suffix keeps the full title under the truncation point.
-    title: article.title,
+    // `absolute` bypasses the root layout's "%s | <name>" template. Blog titles
+    // are long enough that the brand suffix pushed them past SERP truncation.
+    title: { absolute: article.title },
     description: article.description,
     keywords: article.tag_list,
     authors: [{ name }],
@@ -76,6 +88,14 @@ export default async function BlogPostPage({ params }: PostPageProps) {
     ...(article.tag_list.length && { keywords: article.tag_list.join(", ") }),
     ...(article.reading_time_minutes && { timeRequired: `PT${article.reading_time_minutes}M` }),
   };
+
+  // dev.to's body_html carries document-level markup that does not belong
+  // inside an <article>: its own <h1> of the title, plus <title> tags from the
+  // code-editor widgets (which leak into the rendered page). Our post-header
+  // already renders the title as the page's single H1.
+  const bodyHtml = article.body_html
+    .replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, "")
+    .replace(/<title[^>]*>[\s\S]*?<\/title>/gi, "");
 
   return (
     <article className="post-page" aria-label={article.title}>
@@ -169,7 +189,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
           />
         )}
 
-        <div className={`post-body hero-fade-up${article.cover_image ? "" : " post-body-no-cover"}`} dangerouslySetInnerHTML={{ __html: article.body_html }} />
+        <div className={`post-body hero-fade-up${article.cover_image ? "" : " post-body-no-cover"}`} dangerouslySetInnerHTML={{ __html: bodyHtml }} />
 
         <footer className="post-footer">
           <a

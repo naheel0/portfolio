@@ -9,7 +9,7 @@ import {
   FaEnvelope,
   FaGithub,
 } from "react-icons/fa6";
-import { getProject } from "@/lib/data";
+import { getProject, getProjects } from "@/lib/data";
 import { getSettings } from "@/lib/api";
 import { normalizeUrl } from "@/lib/url";
 import { iconMap, DefaultIcon } from "@/lib/icon-map";
@@ -24,6 +24,16 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
 
 interface Props {
   params: Promise<{ slug: string }>;
+}
+
+/**
+ * Prerender every known project slug at build time. Without this the route is
+ * server-rendered on demand for every request. Unknown slugs still resolve at
+ * request time and hit notFound().
+ */
+export async function generateStaticParams() {
+  const projects = await getProjects();
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 const TECH_ICON_RULES: [string, string][] = [

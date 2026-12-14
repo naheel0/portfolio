@@ -9,17 +9,27 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.naheel.me";
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   const name = s.name || "Naheel Muhammed PK";
+  const description = `Articles by ${name} on ASP.NET Core, C#, React and developer tooling — published on dev.to and mirrored here.`;
   // The root layout template appends "| <name>"; putting the name here too
   // renders it twice. Keep %s page-specific.
   return {
     title: "Blog",
-    description: `Latest articles by ${name} on dev.to.`,
+    description,
     alternates: { canonical: `${BASE_URL}/blog` },
     openGraph: {
       title: `Blog - ${name}`,
-      description: `Latest articles by ${name} on dev.to.`,
+      description,
       url: `${BASE_URL}/blog`,
       type: "website",
+      // A child openGraph object replaces the parent's wholesale, so the image
+      // must be restated here or the card falls back to a bare link.
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `Blog — ${name}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Blog - ${name}`,
+      description,
+      images: ["/og-image.png"],
     },
   };
 }
@@ -91,58 +101,14 @@ function Meta({ article, className = "" }: { article: DevtoArticle; className?: 
   );
 }
 
-export default async function BlogPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
+export default async function BlogPage() {
   const s = await getSettings();
-  const params = await searchParams;
-  // ponytail: clamp-only validation, per_page=12 ceiling from api.ts
-  const page = Math.max(1, Math.min(50, Number.parseInt(params.page ?? "1", 10) || 1));
-  const articles = await getDevtoArticles(s.devtoUsername, page);
+  // Reading `searchParams` would opt this route out of static rendering in
+  // Next 15, which is why /blog was previously uncacheable. With 8 posts the
+  // full 12-item page fits on one screen; pagination is dropped deliberately.
+  const articles = await getDevtoArticles(s.devtoUsername, 1);
   const empty = articles.length === 0;
   const [featured, ...rest] = articles;
-  const hasMore = articles.length === 12;
-  const pagerJsx = (
-    <nav className="blog-pager" aria-label="Blog pages">
-      {page > 1 && (
-        <Link href={`/blog?page=${page - 1}`} className="blog-page-btn" rel="prev">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
-          Newer
-        </Link>
-      )}
-      {hasMore && (
-        <Link href={`/blog?page=${page + 1}`} className="blog-page-btn" rel="next">
-          Older
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </Link>
-      )}
-      {page > 1 && <span className="blog-pager-label">Page {page}</span>}
-    </nav>
-  );
 
   return (
     <section className="blog-page" id="blog" aria-label="Blog">
@@ -263,8 +229,6 @@ export default async function BlogPage({
               </ul>
             )}
 
-            {pagerJsx}
-
             {s.devtoUsername && (
               <a
                 className="blog-more"
@@ -289,7 +253,6 @@ export default async function BlogPage({
             )}
           </>
         )}
-        {empty && page > 1 && pagerJsx}
       </div>
     </section>
   );

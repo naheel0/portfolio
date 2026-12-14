@@ -20,6 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
       description: `${title}. View the resume online or download the PDF.`,
       url: `${BASE_URL}/resume`,
       type: "profile",
+      // A child openGraph object replaces the parent's wholesale, so the image
+      // must be restated here or the card falls back to a bare link.
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `Resume — ${name}` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Resume | ${name}`,
+      description: `${title}. View the resume online or download the PDF.`,
+      images: ["/og-image.png"],
     },
   };
 }

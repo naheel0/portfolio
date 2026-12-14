@@ -105,7 +105,7 @@ body::after {
 
 /* Typography overrides */
 .blog-title {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.94;
@@ -124,7 +124,7 @@ body::after {
 
 h1,
 .post-title {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.94;
@@ -142,7 +142,7 @@ h1,
 /* Card titles and cover text use the heading face */
 .blog-featured-title,
 .blog-row-title {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   letter-spacing: -0.01em;
 }
 
@@ -254,7 +254,7 @@ h1,
 }
 
 .blog-band-title {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.94;
@@ -331,7 +331,7 @@ h1,
 }
 
 .blog-featured-title {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.94;
@@ -512,7 +512,7 @@ h1,
 }
 
 .blog-empty-title {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 1.8rem;
@@ -783,7 +783,7 @@ h1,
 }
 
 .post-body h2 {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -793,7 +793,7 @@ h1,
 }
 
 .post-body h3 {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 1.5rem;
@@ -802,7 +802,7 @@ h1,
 }
 
 .post-body h4 {
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 700;
   font-size: 1.2rem;
   color: #10201d;
@@ -938,7 +938,7 @@ h1,
   background: none;
   -webkit-text-fill-color: currentColor;
   color: #f2f2eb;
-  font-family: var(--font-barlow), "Barlow Semi Condensed", Helvetica, sans-serif;
+  font-family: var(--font-barlow-semi), "Barlow Semi Condensed", Helvetica, sans-serif;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 1.15rem;

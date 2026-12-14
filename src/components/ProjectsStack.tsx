@@ -74,9 +74,9 @@ const ProjectsStack = ({ projects }: ProjectsStackProps) => {
                     <a
                       href={`/projects/${project.slug}`}
                       className="stack-action-btn stack-action-details"
-                      aria-label={`${project.title} details`}
+                      aria-label={`${project.title} case study`}
                     >
-                      <span>Details</span>
+                      <span>Case study</span>
                     </a>
                   )}
                   <a

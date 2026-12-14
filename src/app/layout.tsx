@@ -1,27 +1,26 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Inter, Space_Mono } from "next/font/google";
+import { Inter, PT_Mono } from "next/font/google";
 import "./globals.css";
 import WelcomeScreen from "@/components/WelcomeScreen";
 import AuroraOrbs from "@/components/AuroraOrbs";
 import { getSettings } from "@/lib/api";
 import { Analytics } from "@vercel/analytics/next";
 
-const barlow = Barlow_Condensed({
-  subsets: ["latin"],
-  variable: "--font-barlow",
-  weight: ["400", "700", "800"],
-  display: "swap",
-});
+// Barlow Condensed used to be loaded here but nothing referenced --font-barlow;
+// the blog loads its own Barlow Semi Condensed. Dropping it removes three
+// unused font files from the preload set.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["400", "600"],
+  // 700/800 are requested by blog/page.css; without them the browser
+  // synthesizes bold from 600.
+  weight: ["400", "600", "700", "800"],
   display: "swap",
 });
-const spaceMono = Space_Mono({
+const ptMono = PT_Mono({
   subsets: ["latin"],
-  variable: "--font-space-mono",
-  weight: ["400", "700"],
+  weight: ["400"],
+  variable: "--font-pt-mono",
   display: "swap",
 });
 
@@ -128,7 +127,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       </head>
-      <body className={`${barlow.variable} ${inter.variable} ${spaceMono.variable}`}>
+      <body className={`${inter.variable} ${ptMono.variable}`}>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <WelcomeScreen />
         <AuroraOrbs />
