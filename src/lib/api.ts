@@ -161,6 +161,8 @@ interface DevtoArticleApi {
   social_image?: string | null
   tag_list?: string[]
   published_at: string
+  updated_at?: string | null
+  edited_at?: string | null
   readable_publish_date?: string
   reading_time_minutes?: number
   positive_reactions_count?: number
@@ -177,19 +179,25 @@ export interface DevtoArticle {
   cover_image: string | null
   tag_list: string[]
   published_at: string
+  updated_at?: string | null
+  edited_at?: string | null
   readable_publish_date: string
   reading_time_minutes: number
   positive_reactions_count: number
   published_timestamp: number
 }
 
-export const getDevtoArticles = cache(async function getDevtoArticles(username?: string | null, page = 1): Promise<DevtoArticle[]> {
+export const getDevtoArticles = cache(async function getDevtoArticles(
+  username?: string | null,
+  page = 1,
+  perPage = 12,
+): Promise<DevtoArticle[]> {
   if (!username) return []
   try {
     // ponytail: param order is deliberate — dev.to's edge caches this URL for 48h
     // keyed on the raw query string, and the old order's entry was generated before
     // the newest post published. Reordering moves to a fresh cache key.
-    const res = await fetch(`https://dev.to/api/articles?page=${page}&username=${encodeURIComponent(username)}&per_page=12`, {
+    const res = await fetch(`https://dev.to/api/articles?page=${page}&username=${encodeURIComponent(username)}&per_page=${perPage}`, {
       next: { revalidate: 3600 },
     })
     if (!res.ok) return []
@@ -205,6 +213,8 @@ export const getDevtoArticles = cache(async function getDevtoArticles(username?:
       cover_image: a.cover_image ?? a.social_image ?? null,
       tag_list: a.tag_list || [],
       published_at: a.published_at,
+      updated_at: a.updated_at,
+      edited_at: a.edited_at,
       readable_publish_date: a.readable_publish_date ?? "",
       reading_time_minutes: a.reading_time_minutes ?? 0,
       positive_reactions_count: a.positive_reactions_count ?? 0,
@@ -244,6 +254,8 @@ export const getDevtoArticle = cache(async function getDevtoArticle(
       cover_image: a.cover_image ?? a.social_image ?? null,
       tag_list: toTags(a.tag_list),
       published_at: a.published_at,
+      updated_at: a.updated_at,
+      edited_at: a.edited_at,
       readable_publish_date: a.readable_publish_date,
       reading_time_minutes: a.reading_time_minutes ?? 0,
       positive_reactions_count: a.positive_reactions_count ?? 0,
