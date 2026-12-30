@@ -30,6 +30,7 @@ coverage/
 .env.development.local
 .env.test.local
 .env.production.local
+/indexnow-snapshot.json
 
 # -------------------------
 # Misc

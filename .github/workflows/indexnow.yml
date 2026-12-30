@@ -1,0 +1,68 @@
+name: IndexNow
+
+on:
+  deployment_status:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: Existing canonical URLs to submit (one per line; optional)
+        required: false
+        type: string
+      deleted_urls:
+        description: Removed canonical URLs to submit (one per line; optional)
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      (github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production')) &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore the previous sitemap snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          run_ids=$(gh api "repos/$GH_REPO/actions/workflows/indexnow.yml/runs?status=success&per_page=20" --jq '.workflow_runs[].id')
+          while IFS= read -r run_id; do
+            [ -n "$run_id" ] || continue
+            if gh run download "$run_id" --repo "$GH_REPO" --name indexnow-sitemap --dir . >/dev/null 2>&1; then
+              echo "Found a previous sitemap snapshot."
+              exit 0
+            fi
+          done <<EOF
+          $run_ids
+          EOF
+          echo "No previous sitemap snapshot is available; the current sitemap will initialize tracking."
+      - name: Submit changed URLs to IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_URLS: ${{ inputs.urls }}
+          INDEXNOW_DELETED_URLS: ${{ inputs.deleted_urls }}
+          INDEXNOW_SNAPSHOT_PATH: indexnow-snapshot.json
+        run: node --experimental-strip-types scripts/indexnow-submit.mjs
+      - name: Save the sitemap snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-sitemap
+          path: indexnow-snapshot.json
+          if-no-files-found: error
+          retention-days: 7
